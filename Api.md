@@ -34,7 +34,8 @@ catch(err)
 
 // 额外添加参数
 rst.formData.append('fileLen', rst.fileLen);
-`$.ajax({
+
+$.ajax({
 
     url: 'http://koa-upload.coding.io', // 这个地址做了跨域处理，可以用于实际调试 
     data: rst.formData, 
@@ -44,4 +45,4 @@ rst.formData.append('fileLen', rst.fileLen);
     success: function (data) {
         alert(JSON.stringify(data));
     }
-});`
+});
