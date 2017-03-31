@@ -47,3 +47,74 @@ $.ajax({
         alert(JSON.stringify(data));
     }
 });
+
+#图片压缩后直接替换原图片（file对象）上传【图片压缩->DataURL->Blob->File->上传】，该例子上传压缩后的图片后台不需要解析md5格式的图片，可以像正常接收File对象一样接收压缩后的File对象。
+
+
+      `var file2="";
+       //压缩图片
+	document.getElementById("fileReceipt").onchange = function() {
+	    var files = this.files;
+	    $("#fileText").val(files[0].name);
+	    if (files.length === 0) {
+	        return;
+	    }
+	lmc(that.files[0], {
+        width: 800
+         })
+        .then(function (rst) {
+            var img = new Image(),
+                div = document.createElement('div'),
+                p = document.createElement('p'),
+                sourceSize = toFixed2(that.files[0].size / 1024),
+                resultSize = toFixed2(rst.fileLen / 1024),
+                scale = parseInt(100 - (resultSize / sourceSize * 100));
+            
+            return rst;
+         )};
+	
+	};
+	
+        //替换图片上传。
+	var reUrl = "";
+	$("#fileReceipt").fileupload({
+	    url:reUrl,//文件上传地址，当然也可以直接写在input的data-url属性内
+	    autoUpload : false,
+	    formData : {systemflag:""},
+	    add: function (e, data) {
+	    	$.each(data.files, function (index, file) {
+	    		var fileNameindex = file.name.lastIndexOf(".");
+	    		
+	    	});
+	    	$("#uploadBt").click(function(){
+	    		data.files[0] = file2;//替换原有File对象
+	    		data.submit();
+	    	})
+	    },
+	    done:function(e,data){
+	    	var result = data.result;
+	    	result=$.parseJSON(result);
+	    	
+	    	var id=$("#id").val();
+	    	if(result.ret){
+	    		
+	    		$.ajax({
+				    url: BOOT_PATH+"...",
+				    type: 'post',
+				    data: { file_name:result.data.FILE_NAME,relative_path:result.data.FILE_PATH,data:id},
+				    cache: false,
+				    dataType:"json",
+				    async:false,
+				    success: function (result) {
+				    	if(result.ret){
+				    		alert(result.msg);
+				    		grid.reload();
+				    	} 
+				    },
+				    error: function (jqXHR, textStatus, errorThrown) {
+				        alert(jqXHR.responseText);
+				    }
+			    });
+	    	}
+	    }
+	})`
